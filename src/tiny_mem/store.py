@@ -1,14 +1,12 @@
 """SQLite-backed persistence with WAL mode for safe concurrent reads."""
 from __future__ import annotations
 
-import os
 import sqlite3
 import threading
 from contextlib import contextmanager
-from typing import Any, Dict, Iterator, List, Optional
+from typing import Any, Iterator, List, Optional
 
 from .core import MemoryItem
-
 
 _SCHEMA = """
 CREATE TABLE IF NOT EXISTS memories (
@@ -162,13 +160,13 @@ class SQLiteStore:
     def close(self) -> None:
         try:
             self._conn.close()
-        except Exception:
+        except sqlite3.Error:
             pass
         c = getattr(self._local, "conn", None)
         if c is not None:
             try:
                 c.close()
-            except Exception:
+            except sqlite3.Error:
                 pass
 
     def __enter__(self) -> "SQLiteStore":

@@ -38,8 +38,8 @@ __all__ = [
     "RecallResult",
     "SQLiteStore",
     "VectorMemory",
+    "__version__",
     "cosine_similarity",
     "l2_distance",
     "recency_score",
-    "__version__",
 ]

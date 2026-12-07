@@ -11,9 +11,7 @@ a README describing an API that did not exist.
 """
 from __future__ import annotations
 
-import math
 import re
-import time
 from typing import Any, Callable, Dict, List, Optional
 
 from .core import MemoryItem, RecallResult

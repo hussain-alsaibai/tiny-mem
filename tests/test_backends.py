@@ -64,7 +64,7 @@ class TestJSONMemory(unittest.TestCase):
 
     def test_limit_is_respected(self):
         for i in range(5):
-            self.mem.add("item %d alpha" % i)
+            self.mem.add(f"item {i} alpha")
         self.assertEqual(len(self.mem.recall("alpha", limit=2)), 2)
 
     def test_user_scope_isolates(self):

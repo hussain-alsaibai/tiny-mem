@@ -11,7 +11,7 @@ try:  # pragma: no cover - import-time probe
     import numpy as _np  # type: ignore
 
     _HAS_NUMPY = True
-except Exception:  # pragma: no cover
+except ImportError:  # pragma: no cover - numpy is optional
     _np = None
     _HAS_NUMPY = False
 
@@ -99,7 +99,7 @@ def cosine_similarity(a: List[float], b: List[float]) -> float:
         denom = float(_np.linalg.norm(av) * _np.linalg.norm(bv))
         if denom == 0:
             return 0.0
-        return float(_av @ _bv / denom) if False else float(_np.dot(av, bv) / denom)
+        return float(_np.dot(av, bv) / denom)
     dot = 0.0
     na = 0.0
     nb = 0.0

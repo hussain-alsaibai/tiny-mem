@@ -185,7 +185,7 @@ class TestSQLiteStore(unittest.TestCase):
 
     def test_query_respects_the_limit(self):
         for i in range(5):
-            self.store.insert(MemoryItem(text="item %d" % i))
+            self.store.insert(MemoryItem(text=f"item {i}"))
         self.assertEqual(len(self.store.query(limit=2)), 2)
 
     def test_delete_removes_one(self):
