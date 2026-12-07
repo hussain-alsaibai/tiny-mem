@@ -2,10 +2,13 @@
 
 > **Local-first memory for AI agents.** Zero dependencies. JSON, vector, or hybrid backends. Drop-in for tiny-agent, LangChain, or raw OpenAI.
 
-[![PyPI](https://img.shields.io/badge/pypi-coming-blue)](#) [![License: MIT](https://img.shields.io/badge/license-MIT-green)](#) [![Python 3.8+](https://img.shields.io/badge/python-3.8+-blue)](#) [![Zero deps](https://img.shields.io/badge/deps-zero-brightgreen)](#)
+[![PyPI](https://img.shields.io/badge/pypi-not%20published-lightgrey)]() [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE) [![Python 3.8+](https://img.shields.io/badge/python-3.8+-blue)](#) [![Zero deps](https://img.shields.io/badge/deps-zero-brightgreen)](#) [![Tests](https://img.shields.io/badge/tests-58%2F58-brightgreen.svg)](#)
+
+> **Not on PyPI.** `pypi.org/pypi/tiny-mem/json` returns **404** (checked
+> 2026-12-07). Install from GitHub:
 
 ```bash
-pip install tiny-mem
+pip install git+https://github.com/hussain-alsaibai/tiny-mem.git
 ```
 
 ## The problem
@@ -24,7 +27,7 @@ It also shouldn't mean wiring up mem0, paying $0.001 per stored fact, and prayin
 - 💾 **SQLite-backed persistence** with WAL mode for safe concurrent reads
 - ⏱️ **Time-aware recall** — filter by recency, importance, or session
 - 🧬 **Scoped memory** — per-user, per-agent, per-session isolation
-- 🪶 **~600 lines of code** — readable in one sitting
+- 🪶 **739 lines of code** — readable in one sitting (measured 2026-12-07)
 
 ## Quickstart
 
@@ -95,6 +98,26 @@ mem = HybridMemory(embedder=HashEmbedder(dim=384))
 mem.add("the quick brown fox")
 mem.recall("fast fox")  # → returns the fox, ranked
 ```
+
+## What is real, and what was added when
+
+This package was merged to `main` on **2026-12-07** from a branch that had
+been open since July. The default branch held a single README heading until
+then. Two things changed with the merge:
+
+| | before 2026-12-07 | after |
+|---|---|---|
+| `JSONMemory`, `VectorMemory`, `HybridMemory` | **promised in this README, not in the code** | implemented in `src/tiny_mem/backends.py` |
+| tests | **none** | 58, all passing |
+| `LICENSE` | **absent** | MIT, full text |
+| `src/tiny_mem/__init__.py` | **absent** | present, exports the public API |
+| CI | **absent** | 5-row matrix + a wheel-is-not-empty check |
+
+**The README described an API that did not exist.** The `Memory` protocol in
+`core.py` was there all along, and the three backends now implement it.
+The wheel check in CI exists because a package whose `pyproject.toml` points
+setuptools at a directory with no `__init__.py` builds a wheel that installs
+nothing — and a test suite that imports from `src/` still passes.
 
 ## Roadmap
 
